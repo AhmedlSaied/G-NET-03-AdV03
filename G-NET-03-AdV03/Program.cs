@@ -203,4 +203,37 @@ namespace CollectionsAssignment
         Console.WriteLine("Explanation: TryDequeue prevents throwing an InvalidOperationException on empty collections and safely returns false.");
     }
     #endregion
+        #region Exercise 06: Browser History (Undo)
+    private static void RunExercise06()
+    {
+        Stack<string> history = new Stack<string>();
+
+        history.Push("google.com");
+        history.Push("github.com");
+        history.Push("stackoverflow.com");
+        history.Push("youtube.com");
+        history.Push("claude.ai");
+
+        // Peek current page
+        Console.WriteLine($"Current Page (Peek): {history.Peek()}");
+
+        // Pop 3 times
+        for (int i = 0; i < 3; i++)
+        {
+            string poppedPage = history.Pop();
+            Console.WriteLine($"Left page: {poppedPage}");
+        }
+
+        // Current page after going back
+        Console.WriteLine($"Current Page after going back: {history.Peek()}");
+
+        // Empty the stack to demonstrate TryPop
+        history.Clear();
+
+        // TryPop on empty stack
+        bool result = history.TryPop(out string poppedResult);
+        Console.WriteLine($"TryPop on empty stack returned: {result}, output: '{poppedResult}'");
+        Console.WriteLine("Explanation: TryPop prevents throwing an InvalidOperationException when popped against an empty stack and safely returns false.");
+    }
+    #endregion
 }
