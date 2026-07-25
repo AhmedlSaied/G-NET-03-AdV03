@@ -129,5 +129,46 @@ namespace CollectionsAssignment
         Console.WriteLine($"Keys: {string.Join(", ", phoneBook.Keys)}");
         Console.WriteLine($"Values: {string.Join(", ", phoneBook.Values)}");
     }
-    #endregion 
+    #endregion
+        #region Exercise 04: Unique Email Validator
+    private static void RunExercise04()
+    {
+        // HashSet using case-insensitive string comparer
+        HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "ahmed@test.com",
+                "AHMED@test.com",
+                "sara@test.com",
+                "Sara@Test.Com"
+            };
+
+        // Print Count & Explanation
+        Console.WriteLine($"Stored Emails Count: {emails.Count}");
+        Console.WriteLine("Explanation: StringComparer.OrdinalIgnoreCase treats string values that differ only by character casing as equal. Duplicate entries like 'AHMED@test.com' and 'Sara@Test.Com' are ignored by the HashSet.");
+
+        // Set Operations
+        HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+        HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+
+        // UnionWith
+        HashSet<int> unionSet = new HashSet<int>(setA);
+        unionSet.UnionWith(setB);
+        Console.WriteLine($"UnionWith: {string.Join(", ", unionSet)}");
+
+        // IntersectWith
+        HashSet<int> intersectSet = new HashSet<int>(setA);
+        intersectSet.IntersectWith(setB);
+        Console.WriteLine($"IntersectWith: {string.Join(", ", intersectSet)}");
+
+        // ExceptWith
+        HashSet<int> exceptSet = new HashSet<int>(setA);
+        exceptSet.ExceptWith(setB);
+        Console.WriteLine($"ExceptWith (Set A - Set B): {string.Join(", ", exceptSet)}");
+
+        // IsSubsetOf check
+        HashSet<int> subSet = new HashSet<int> { 1, 2 };
+        bool isSubset = subSet.IsSubsetOf(setA);
+        Console.WriteLine($"{{1, 2}} is subset of Set A: {isSubset}");
+    }
+    #endregion
 }
