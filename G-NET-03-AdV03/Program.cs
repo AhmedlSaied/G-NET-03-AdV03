@@ -89,4 +89,45 @@ namespace CollectionsAssignment
         }
     }
     #endregion
+        #region Exercise 03: Phone Book
+    private static void RunExercise03()
+    {
+        Dictionary<string, string> phoneBook = new Dictionary<string, string>
+            {
+                { "Ahmed", "01012345678" },
+                { "Sara", "01123456789" },
+                { "Ali", "01234567890" },
+                { "Mona", "01545678901" }
+            };
+
+        // Add or update using [] indexer
+        phoneBook["Omar"] = "01000000000";
+
+        // Try adding duplicate using .Add() - catch exception
+        try
+        {
+            phoneBook.Add("Ahmed", "01099999999");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"[Exception Caught] .Add() failed: {ex.Message}");
+        }
+
+        // Try adding duplicate using .TryAdd()
+        bool isAdded = phoneBook.TryAdd("Ahmed", "01099999999");
+        Console.WriteLine($".TryAdd() result for duplicate 'Ahmed': {isAdded}");
+
+        // Search for contact that doesn't exist
+        bool containsKareem = phoneBook.ContainsKey("Kareem");
+        Console.WriteLine($"Contact 'Kareem' exists: {containsKareem}");
+
+        // Get contact with fallback of "Not Found"
+        string contactNumber = phoneBook.GetValueOrDefault("Kareem", "Not Found");
+        Console.WriteLine($"Contact lookup for 'Kareem': {contactNumber}");
+
+        // Print all Keys on one line, then all Values on another
+        Console.WriteLine($"Keys: {string.Join(", ", phoneBook.Keys)}");
+        Console.WriteLine($"Values: {string.Join(", ", phoneBook.Values)}");
+    }
+    #endregion 
 }
