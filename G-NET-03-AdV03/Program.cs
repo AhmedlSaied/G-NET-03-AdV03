@@ -171,4 +171,36 @@ namespace CollectionsAssignment
         Console.WriteLine($"{{1, 2}} is subset of Set A: {isSubset}");
     }
     #endregion
+        #region Exercise 05: Print Queue Simulator
+    private static void RunExercise05()
+    {
+        Queue<string> printQueue = new Queue<string>();
+
+        printQueue.Enqueue("Report.pdf");
+        printQueue.Enqueue("Invoice.pdf");
+        printQueue.Enqueue("Letter.docx");
+        printQueue.Enqueue("Resume.pdf");
+        printQueue.Enqueue("Photo.jpg");
+
+        // Print queue contents and Count
+        Console.WriteLine($"Queue Contents: {string.Join(", ", printQueue)}");
+        Console.WriteLine($"Queue Count: {printQueue.Count}");
+
+        // Peek at next item without removing
+        string nextDoc = printQueue.Peek();
+        Console.WriteLine($"Next document in queue (Peek): {nextDoc}");
+
+        // Process queue using Dequeue
+        while (printQueue.Count > 0)
+        {
+            string document = printQueue.Dequeue();
+            Console.WriteLine($"Printing: {document}");
+        }
+
+        // TryDequeue on an empty queue
+        bool result = printQueue.TryDequeue(out string dequeuedDoc);
+        Console.WriteLine($"TryDequeue on empty queue returned: {result}, output: '{dequeuedDoc}'");
+        Console.WriteLine("Explanation: TryDequeue prevents throwing an InvalidOperationException on empty collections and safely returns false.");
+    }
+    #endregion
 }
