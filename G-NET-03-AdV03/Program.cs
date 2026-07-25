@@ -41,6 +41,52 @@ namespace CollectionsAssignment
             List<string> formattedGrades = grades.Select(g => $"Grade: {g}").ToList();
             Console.WriteLine($"Formatted Grades: {string.Join(", ", formattedGrades)}");
         }
-        #endregion
+    #endregion
+        #region Exercise 02: Leaderboard
+    private static void RunExercise02()
+    {
+        // SortedList automatically sorts keys upon insertion.
+        SortedList<int, string> leaderboard = new SortedList<int, string>
+            {
+                { 500, "Ahmed" },
+                { 200, "Sara" },
+                { 800, "Ali" },
+                { 350, "Mona" }
+            };
+
+        // Print all entries (sorted by score automatically)
+        Console.WriteLine("Leaderboard entries:");
+        foreach (KeyValuePair<int, string> entry in leaderboard)
+        {
+            Console.WriteLine($"Score: {entry.Key} -> Player: {entry.Value}");
+        }
+
+        // Access first key and first value
+        int firstKey = leaderboard.Keys[0];
+        string firstValue = leaderboard.Values[0];
+        Console.WriteLine($"First Key: {firstKey}, First Value: {firstValue}");
+
+        // Check if score 500 exists
+        bool contains500 = leaderboard.ContainsKey(500);
+        Console.WriteLine($"Score 500 exists: {contains500}");
+
+        // Safely get player with score 999
+        if (leaderboard.TryGetValue(999, out string player999))
+        {
+            Console.WriteLine($"Player with score 999: {player999}");
+        }
+        else
+        {
+            Console.WriteLine("Player with score 999 not found.");
+        }
+
+        // Remove player with score 200 and print updated list
+        leaderboard.Remove(200);
+        Console.WriteLine("Updated leaderboard after removing score 200:");
+        foreach (KeyValuePair<int, string> entry in leaderboard)
+        {
+            Console.WriteLine($"Score: {entry.Key} -> Player: {entry.Value}");
+        }
     }
+    #endregion
 }
